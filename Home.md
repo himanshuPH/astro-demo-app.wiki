@@ -44,7 +44,9 @@ dasha_btn.setOnClickListener {
                 override fun onSuccess(data: List<Place>) {
                     val place = data[0]
                     val generateNewRequestBody = GenerateNewRequestBody(place.place,"3","5","1990","18","30",place.latitude,place.longitude,true)
+
 //there is merchant key that u need to pass in every method which is for now empty as seen below
+
                     dashaData.getGenerateNewResponseAsync("",generateNewRequestBody, object : DashaCallback<GenerateNewResponse> {
                         override fun onSuccess(data: GenerateNewResponse) {
                             generateNewResponse = data
@@ -78,6 +80,7 @@ dasha_btn.setOnClickListener {
 
     override fun onDestroy() {
         super.onDestroy()
+
 //call clear() method in onDestroy in Activity and onDestroyView in Fragment
         dashaData.clear()
     }
