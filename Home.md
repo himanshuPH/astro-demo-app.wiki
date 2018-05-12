@@ -17,7 +17,7 @@ Add the dependency
 
 ```
 dependencies {
-	        implementation 'com.github.DelveLogic:astro-demo-app:0.0.1'
+	        implementation 'com.github.DelveLogic:astro-demo-app:0.0.2'
 	}
 ```
 
@@ -39,45 +39,46 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        dasha_btn.setOnClickListener {
-            var intent = Intent(this, MainDashaActivity::class.java)
+dasha_btn.setOnClickListener {
+            dashaData.getPlacesAsync("new", object : DashaCallback<List<Place>> {
+                override fun onSuccess(data: List<Place>) {
+                    val place = data[0]
+                    val generateNewRequestBody = GenerateNewRequestBody(place.place,"3","5","1990","18","30",place.latitude,place.longitude,true)
+                    dashaData.getGenerateNewResponseAsync("",generateNewRequestBody, object : DashaCallback<GenerateNewResponse> {
+                        override fun onSuccess(data: GenerateNewResponse) {
+                            generateNewResponse = data
+                            kpChartHashMap.put("kpChart", generateNewResponse.mKpChartList)
+                            cuspHouseHashMap.put("cuspHouse", generateNewResponse.mCuspHouseList)
+                            kpChartCuspHashMap.put("kpChartCusp", generateNewResponse.mKpChartCuspList)
+                            cuspHouseCuspHashMap.put("cuspHouseCusp", generateNewResponse.mCuspHouseCuspList)
+                            mahadashaModelHashMap.put("mahadashaModel", generateNewResponse.mMahaDashaModelItemList)
+                            mainMahadashaListHashMap.put("mainMahadashaList", generateNewResponse.mMainMahaDashaList)
+                            onlineResultHashMap.put("onlineResult", generateNewResponse.mOnlineResult)
+                            paramForPerskvHashMap.put("paramForPerskv", generateNewResponse.mParamForPerskv)
+                            paramForProdHashMap.put("paramForProd", generateNewResponse.mParamForProd)
+                            val intent = Intent(this@MainActivity, MainDashaActivity::class.java)
+                            startActivity(intent)
 
-            // Here in the demo app, the request params are hardcoded but you need to take input from the user.
+                        }
 
-            generateNewRequestBody = GenerateNewRequestBody("New Delhi [India]", "3", "5", "1990", "18", "0", "82.30E", "82.30", "28:36", "77:12E", "28:36N", "77:12", "K", "all", "hindi", 1, 22, false, false, false, "OM", "New Product", 0)
-            var userId = ""
-
-            dashaData.getGenerateNewResponse(generateNewRequestBody!!, userId, object : DashaCallback<GenerateNewResponse> {
-                override fun onSuccess(data: GenerateNewResponse) {
-                    generateNewResponse = data
-
-                    // Here we are saving all the data that we are getting from the generateNew API because they 
-                    //will be used later on for other dasha requests. This data is to be managed for further use.
-
-                    kpChartHashMap.put("kpChart", generateNewResponse.mKpChartList)
-                    cuspHouseHashMap.put("cuspHouse", generateNewResponse.mCuspHouseList)
-                    kpChartCuspHashMap.put("kpChartCusp", generateNewResponse.mKpChartCuspList)
-                    cuspHouseCuspHashMap.put("cuspHouseCusp", generateNewResponse.mCuspHouseCuspList)
-                    mahadashaModelHashMap.put("mahadashaModel", generateNewResponse.mMahaDashaModelItemList)
-                    mainMahadashaListHashMap.put("mainMahadashaList", generateNewResponse.mMainMahaDashaList)
-                    onlineResultHashMap.put("onlineResult", generateNewResponse.mOnlineResult)
-                    paramForPerskvHashMap.put("paramForPerskv", generateNewResponse.mParamForPerskv)
-                    paramForProdHashMap.put("paramForProd", generateNewResponse.mParamForProd)
-
-                    startActivity(intent)
-
+                        override fun onError(e: Throwable) {
+                            Log.e("onError", e.message)
+                        }
+                    })
                 }
 
                 override fun onError(e: Throwable) {
-                    Exception(e)
-
+                    Log.e("onError", e.message)
                 }
             })
 
-
         }
     }
-}
+
+    override fun onDestroy() {
+        super.onDestroy()
+        dashaData.clear()
+    }
 
 ```
 
