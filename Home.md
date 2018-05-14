@@ -17,7 +17,7 @@ Add the dependency
 
 ```
 dependencies {
-	        implementation 'com.github.DelveLogic:astro-demo-app:0.0.2'
+	        implementation 'com.github.DelveLogic:astro-demo-app:0.0.3'
 	}
 ```
 
