@@ -13,7 +13,7 @@ allprojects {
 	}
 ```
 
-Add the dependency
+Add the dependency in app build.gradle
 
 ```
 dependencies {
