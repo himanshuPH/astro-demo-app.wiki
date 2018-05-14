@@ -166,4 +166,17 @@ dashaData.getCurrentMahadashaFal(CurrentMahadashaFalRequestBody(kpChartValue, cu
             })
 ```
 
+Clear dashaData in onDestroy or onDestroyView:
+
+override fun onDestroy() {
+        super.onDestroy()
+        dashaData.clear()
+    }
+
+override fun onDestroyView() {
+        super.onDestroyView()
+        dashaData.clear()
+    }
+
+
 All other methods can be called in this way. 
