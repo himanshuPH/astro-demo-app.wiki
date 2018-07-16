@@ -45,3 +45,5 @@ This is the custom theme that you can see in sample app styles.xml and the neces
 * chatInputTxtColor : chat typed text color 
 * chatInputTxtHintColor : chat input text hint color 
 
+### After defining your custom theme pass the style into the ChatDetailActivity.
+
